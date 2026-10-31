@@ -43,14 +43,32 @@ export class CheckoutHostComponent implements OnInit, OnDestroy {
 
     private handle: ReactCheckoutHandle | null = null;
 
-    private fallbackToAngular(reason: string, userId: string) {
-        track('checkout_error', { reason });
+    private showAngular(userId: string) {
         initAnalytics('angular', userId);
         this.handle?.unmount();
         this.handle = null;
         this.renderReact.set(false);
         this.renderAngular.set(true);
         this.loading.set(false);
+    }
+
+    private flagsTimer: ReturnType<typeof setInterval> | null = null;
+
+    private fallbackToAngular(reason: string, userId: string) {
+        track('checkout_error', { reason });
+        this.showAngular(userId);
+    }
+
+    private async checkKillSwitch(userId: string) {
+        try {
+            await this.flags.refresh(userId);
+        } catch {
+            return;
+        }
+        if (this.flags.config().killSwitch && this.renderReact()) {
+            track('checkout_kill_switch');
+            this.showAngular(userId);
+        }
     }
 
     async ngOnInit() {
@@ -86,6 +104,7 @@ export class CheckoutHostComponent implements OnInit, OnDestroy {
             this.renderAngular.set(true);
             this.loading.set(false);
         }
+        this.flagsTimer = setInterval(() => this.checkKillSwitch(userId), 15000);
     }
 
     onDraftChange(d: Draft) {
@@ -119,7 +138,7 @@ export class CheckoutHostComponent implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        // TODO(студент): проверить, что unmount реально очищает обработчики/таймеры
+        if (this.flagsTimer) clearInterval(this.flagsTimer);
         this.handle?.unmount();
         this.handle = null;
     }
