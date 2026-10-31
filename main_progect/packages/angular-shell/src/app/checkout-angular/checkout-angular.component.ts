@@ -55,7 +55,7 @@ import {
             <p class="errors" *ngIf="errors().length">
                 <span *ngFor="let e of errors()">{{ e }}<br/></span>
             </p>
-            <button [disabled]="errors().length > 0 || submitting()" (click)="onSubmit()">
+            <button [disabled]="errors().length > 0 || submitting() || orderId() !== null" (click)="onSubmit()">
                 {{ submitting() ? 'Отправляем…' : 'Оформить заказ' }}
             </button>
             <p *ngIf="orderId()">Заказ {{ orderId() }} оформлен!</p>
