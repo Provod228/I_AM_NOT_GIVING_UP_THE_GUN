@@ -1,3 +1,4 @@
+import styles from './styles.css?inline';
 import { createRoot, type Root } from 'react-dom/client';
 import { CheckoutApp } from './CheckoutApp';
 import type { Draft } from '@market/checkout-core';
@@ -10,7 +11,21 @@ export interface MountProps {
 export interface Handle { unmount: () => void; }
 
 export function mount(el: HTMLElement, props: MountProps): Handle {
-    const root: Root = createRoot(el);
+    const shadow = el.shadowRoot ?? el.attachShadow({ mode: 'open' });
+
+    const style = document.createElement('style');
+    style.textContent = styles;
+
+    const container = document.createElement('div');
+    shadow.replaceChildren(style, container);
+
+    const root: Root = createRoot(container);
     root.render(<CheckoutApp {...props} />);
-    return { unmount() { root.unmount(); } };
+
+    return {
+        unmount() {
+            root.unmount();
+            shadow.replaceChildren();
+        },
+    };
 }

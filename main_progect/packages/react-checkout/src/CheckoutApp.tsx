@@ -3,7 +3,6 @@ import { calcGrandTotal, validateAddress, track, type Draft } from '@market/chec
 import { CartStep } from './components/CartStep';
 import { AddressStep } from './components/AddressStep';
 import { PaymentStep } from './components/PaymentStep';
-import './styles.css';
 
 interface Props {
     userId: string;
