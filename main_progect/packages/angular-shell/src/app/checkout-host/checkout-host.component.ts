@@ -54,7 +54,7 @@ export class CheckoutHostComponent implements OnInit, OnDestroy {
     }
 
     async ngOnInit() {
-        const userId = 'user-123'; // TODO(студент): взять из AuthService
+        const userId = new URLSearchParams(location.search).get('user') ?? 'user-123';
         await this.flags.init(userId);
         initAnalytics(this.flags.variant(), userId);
 
