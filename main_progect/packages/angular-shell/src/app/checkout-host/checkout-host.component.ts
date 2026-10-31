@@ -43,6 +43,16 @@ export class CheckoutHostComponent implements OnInit, OnDestroy {
 
     private handle: ReactCheckoutHandle | null = null;
 
+    private fallbackToAngular(reason: string, userId: string) {
+        track('checkout_error', { reason });
+        initAnalytics('angular', userId);
+        this.handle?.unmount();
+        this.handle = null;
+        this.renderReact.set(false);
+        this.renderAngular.set(true);
+        this.loading.set(false);
+    }
+
     async ngOnInit() {
         const userId = 'user-123'; // TODO(студент): взять из AuthService
         await this.flags.init(userId);
@@ -98,16 +108,13 @@ export class CheckoutHostComponent implements OnInit, OnDestroy {
                 userId,
                 draft: this.draft(),
                 onDraftChange: (d: Draft) => this.onDraftChange(d),
+                onError: () => setTimeout(() => this.fallbackToAngular('render_failed', userId)),
             });
             this.renderReact.set(true);
             this.loading.set(false);
         } catch (e) {
             console.error('[checkout] react mount failed, falling back to angular', e);
-            track('checkout_error', { reason });
-            initAnalytics('angular', userId);
-            this.renderReact.set(false);
-            this.renderAngular.set(true);
-            this.loading.set(false);
+            this.fallbackToAngular(reason, userId);
         }
     }
 

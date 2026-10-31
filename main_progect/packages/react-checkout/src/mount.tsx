@@ -1,9 +1,11 @@
 import styles from './styles.css?inline';
 import { createRoot, type Root } from 'react-dom/client';
 import { CheckoutApp } from './CheckoutApp';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { initAnalytics, type Draft } from '@market/checkout-core';
 
 export interface MountProps {
+    onError: () => void;
     userId: string;
     draft: Draft | null;
     onDraftChange: (d: Draft) => void;
@@ -21,7 +23,11 @@ export function mount(el: HTMLElement, props: MountProps): Handle {
     shadow.replaceChildren(style, container);
 
     const root: Root = createRoot(container);
-    root.render(<CheckoutApp {...props} />);
+    root.render(
+        <ErrorBoundary onError={props.onError}>
+            <CheckoutApp {...props} />
+        </ErrorBoundary>,
+    );
 
     return {
         unmount() {

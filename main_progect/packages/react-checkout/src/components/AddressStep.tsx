@@ -1,8 +1,6 @@
 import type { Draft } from '@market/checkout-core';
 
-export function AddressStep({
-                                draft, errors, onChange, onBack, onNext,
-                            }: {
+export function AddressStep({draft, errors, onChange, onBack, onNext,}: {
     draft: Draft;
     errors: string[];
     onChange: (patch: Partial<Draft>) => void;
