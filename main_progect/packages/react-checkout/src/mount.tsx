@@ -1,7 +1,7 @@
 import styles from './styles.css?inline';
 import { createRoot, type Root } from 'react-dom/client';
 import { CheckoutApp } from './CheckoutApp';
-import type { Draft } from '@market/checkout-core';
+import { initAnalytics, type Draft } from '@market/checkout-core';
 
 export interface MountProps {
     userId: string;
@@ -11,6 +11,7 @@ export interface MountProps {
 export interface Handle { unmount: () => void; }
 
 export function mount(el: HTMLElement, props: MountProps): Handle {
+    initAnalytics('react', props.userId);
     const shadow = el.shadowRoot ?? el.attachShadow({ mode: 'open' });
 
     const style = document.createElement('style');

@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { track } from '@market/checkout-core';
 
 export interface ReactCheckoutHandle { unmount: () => void; }
 export interface ReactCheckoutModule {
@@ -15,7 +16,7 @@ export class ReactLoaderService {
             this.loading = import(/* @vite-ignore */ url)
                 .then((m: ReactCheckoutModule) => m)
                 .catch((err) => {
-                    // TODO(студент): залогировать инцидент через analytics.track('react_chunk_load_error')
+                    track('react_chunk_load_error', { reason: String(err) });
                     this.loading = null;
                     throw err;
                 });

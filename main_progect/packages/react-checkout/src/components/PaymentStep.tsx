@@ -19,11 +19,11 @@ export function PaymentStep({
         try {
             const key = crypto.randomUUID();
             const { orderId } = await api.submitOrder(draft.draftId, key);
-            track('checkout_converted', { variant: 'react', orderId });
+            track('checkout_converted', { orderId });
             window.location.href = `/orders/${orderId}`;
         } catch {
             setError('Не удалось оформить заказ, попробуйте ещё раз');
-            track('checkout_error', { variant: 'react', reason: 'submit_failed' });
+            track('checkout_error', { reason: 'submit_failed' });
         } finally {
             setSubmitting(false);
         }

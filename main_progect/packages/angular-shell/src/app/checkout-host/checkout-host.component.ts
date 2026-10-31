@@ -86,9 +86,11 @@ export class CheckoutHostComponent implements OnInit, OnDestroy {
     }
 
     private async mountReact(userId: string) {
+        let reason = 'chunk_load_failed';
         try {
             const mod = await this.loader.load();
-            await Promise.resolve();
+            reason = 'mount_failed';
+
             const el = this.reactRoot?.nativeElement;
             if (!el) throw new Error('React root not found');
 
@@ -101,7 +103,8 @@ export class CheckoutHostComponent implements OnInit, OnDestroy {
             this.loading.set(false);
         } catch (e) {
             console.error('[checkout] react mount failed, falling back to angular', e);
-            track('checkout_error', {variant: 'react', reason: 'mount_failed'});
+            track('checkout_error', { reason });
+            initAnalytics('angular', userId);
             this.renderReact.set(false);
             this.renderAngular.set(true);
             this.loading.set(false);

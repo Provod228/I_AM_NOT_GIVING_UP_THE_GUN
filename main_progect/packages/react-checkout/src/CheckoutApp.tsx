@@ -29,19 +29,23 @@ export function CheckoutApp({ draft, onDraftChange }: Props) {
         [local],
     );
 
-    useEffect(() => { track('checkout_rendered', { variant: 'react', step }); }, [step]);
-
     if (!local) return <div className="react-checkout">Нет черновика заказа</div>;
 
     return (
         <div className="react-checkout" data-variant="react">
             <h2>Оформление заказа (React)</h2>
             {step === 'cart' && (
-                <CartStep draft={local} onChange={update} onNext={() => setStep('address')} />
+                <CartStep draft={local} onChange={update} onNext={() => {
+                    track('checkout_step_completed', { step: 'delivery' });
+                    setStep('address');
+                }} />
             )}
             {step === 'address' && (
                 <AddressStep draft={local} errors={errors} onChange={update}
-                             onBack={() => setStep('cart')} onNext={() => setStep('payment')} />
+                             onBack={() => setStep('cart')} onNext={() => {
+                    track('checkout_step_completed', { step: 'address' });
+                    setStep('payment');
+                }} />
             )}
             {step === 'payment' && (
                 <PaymentStep draft={local} total={total} errors={errors} onChange={update}
