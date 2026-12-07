@@ -5,7 +5,7 @@ const app = express();
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 
-const flags = { checkout: 'split', reactPercent: 100, killSwitch: false };
+const flags = { checkout: 'split', reactPercent: 10, killSwitch: false };
 const drafts = new Map<string, unknown>();
 const idempotency = new Map<string, unknown>();
 const analytics: unknown[] = [];
