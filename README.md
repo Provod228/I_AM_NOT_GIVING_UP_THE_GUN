@@ -348,3 +348,23 @@ const flags = { checkout: 'split', reactPercent: 10, killSwitch: false };
 ```
 
 Чтобы мы поменяли версию, а точнее процент введения с Angular на React, стоит обратить внимание на аргумент `reactPercent`. Меняя ее в процентах, мы меняем на столько проект с Angular на React. Если понадобиться отключить React, то выше была указана kill switch команда.
+
+## Часть 2.5. Как это выглядит?
+
+![img.png](images/img2.png)
+Angular версия до оформления заказа
+
+![img.png](images/img.png)
+Angular версия после оформления заказа
+
+![img.png](images/img3.png)
+React версия, ввод промокода и выбор доставки
+
+![img.png](images/img4.png)
+React версия, адрес доставки
+
+![img.png](images/img5.png)
+React версия, до оформления заказа
+
+![img.png](images/img6.png)
+React версия, после оформления заказа
